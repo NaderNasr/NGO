@@ -1,29 +1,51 @@
 import { Card } from "@/components/ui/card";
 import { Heart, Sparkles, TrendingUp, Sprout, Flame, Users } from "lucide-react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 
 interface MoralCodeCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
+  index: number;
 }
 
-function MoralCodeCard({ icon, title, description }: MoralCodeCardProps) {
+function MoralCodeCard({ icon, title, description, index }: MoralCodeCardProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
   return (
-    <Card className="p-8 hover-elevate transition-all duration-300" data-testid={`card-moral-${title.toLowerCase().replace(/\s+/g, '-')}`}>
-      <div className="flex flex-col items-center text-center space-y-4">
-        <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-          {icon}
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+    >
+      <Card className="p-8 hover-elevate transition-all duration-300 h-full" data-testid={`card-moral-${title.toLowerCase().replace(/\s+/g, '-')}`}>
+        <div className="flex flex-col items-center text-center space-y-4">
+          <motion.div 
+            className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary"
+            initial={{ scale: 0, rotate: -180 }}
+            animate={isInView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
+            transition={{ duration: 0.6, delay: index * 0.1 + 0.2, type: "spring", stiffness: 200 }}
+          >
+            {icon}
+          </motion.div>
+          <h3 className="text-xl font-bold">{title}</h3>
+          <p className="text-muted-foreground leading-relaxed">
+            {description}
+          </p>
         </div>
-        <h3 className="text-xl font-bold">{title}</h3>
-        <p className="text-muted-foreground leading-relaxed">
-          {description}
-        </p>
-      </div>
-    </Card>
+      </Card>
+    </motion.div>
   );
 }
 
 export default function MoralCodeSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   const moralCodes = [
     {
       icon: <Heart className="h-8 w-8" />,
@@ -58,20 +80,25 @@ export default function MoralCodeSection() {
   ];
 
   return (
-    <section className="py-24 bg-card">
+    <section className="py-24 bg-card" ref={ref}>
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Our Moral Code
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             The principles that guide our mission to transform lives and build futures
           </p>
-        </div>
+        </motion.div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {moralCodes.map((code) => (
-            <MoralCodeCard key={code.title} {...code} />
+          {moralCodes.map((code, index) => (
+            <MoralCodeCard key={code.title} {...code} index={index} />
           ))}
         </div>
       </div>
