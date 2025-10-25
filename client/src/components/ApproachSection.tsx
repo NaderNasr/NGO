@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "wouter";
 
 export default function ApproachSection() {
   const ref = useRef(null);
@@ -95,15 +96,16 @@ export default function ApproachSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.8 }}
         >
-          <Button 
-            size="lg" 
-            variant="outline"
-            className="text-lg px-8 py-6 rounded-full"
-            data-testid="button-learn-approach"
-            onClick={() => console.log('Learn more about approach')}
-          >
-            Learn More About Our Approach <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+          <Link href="/our-approach">
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="text-lg px-8 py-6 rounded-full"
+              data-testid="button-learn-approach"
+            >
+              Learn More About Our Approach <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
         </motion.div>
       </div>
     </section>
