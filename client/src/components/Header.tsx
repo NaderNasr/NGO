@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
+import { useLocation } from "wouter";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,16 +17,20 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.querySelector(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
+  const handleNavClick = (href: string) => {
+    if (href.startsWith('#')) {
+      const element = document.querySelector(href);
+      element?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      setLocation(href);
+    }
     setIsMobileMenuOpen(false);
   };
 
   const navItems = [
     { label: "Mission", href: "#mission" },
     { label: "Our Approach", href: "#approach" },
-    { label: "Our Board", href: "https://alamineyouth.org/our-board/", external: true },
+    { label: "Our Board", href: "/our-board" },
     { label: "Stories", href: "#stories" },
     { label: "Impact", href: "#impact" }
   ];
@@ -47,31 +53,16 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              item.external ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
-                    isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
-                  }`}
-                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <button
-                  key={item.label}
-                  onClick={() => scrollToSection(item.href)}
-                  className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
-                    isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
-                  }`}
-                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  {item.label}
-                </button>
-              )
+              <button
+                key={item.label}
+                onClick={() => handleNavClick(item.href)}
+                className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
+                  isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
+                }`}
+                data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                {item.label}
+              </button>
             ))}
           </nav>
 
@@ -98,7 +89,7 @@ export default function Header() {
               size="default"
               className="rounded-full"
               data-testid="button-donate-header"
-              onClick={() => scrollToSection('#donate')}
+              onClick={() => handleNavClick('#donate')}
             >
               Donate
             </Button>
@@ -118,27 +109,14 @@ export default function Header() {
         <div className="md:hidden bg-background border-t" data-testid="mobile-menu">
           <nav className="flex flex-col px-6 py-4 space-y-4">
             {navItems.map((item) => (
-              item.external ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-left font-medium text-foreground hover:text-primary transition-colors"
-                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <button
-                  key={item.label}
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-left font-medium text-foreground hover:text-primary transition-colors"
-                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  {item.label}
-                </button>
-              )
+              <button
+                key={item.label}
+                onClick={() => handleNavClick(item.href)}
+                className="text-left font-medium text-foreground hover:text-primary transition-colors"
+                data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                {item.label}
+              </button>
             ))}
             <div className="flex gap-4 pt-4">
               <a 
@@ -161,7 +139,7 @@ export default function Header() {
             <Button 
               size="default"
               className="w-full rounded-full"
-              onClick={() => scrollToSection('#donate')}
+              onClick={() => handleNavClick('#donate')}
             >
               Donate
             </Button>
