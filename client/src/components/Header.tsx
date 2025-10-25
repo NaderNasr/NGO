@@ -19,8 +19,13 @@ export default function Header() {
 
   const handleNavClick = (href: string) => {
     if (href.startsWith('#')) {
-      const element = document.querySelector(href);
-      element?.scrollIntoView({ behavior: 'smooth' });
+      // If we're not on the home page, navigate to home first
+      if (window.location.pathname !== '/') {
+        setLocation('/' + href);
+      } else {
+        const element = document.querySelector(href);
+        element?.scrollIntoView({ behavior: 'smooth' });
+      }
     } else {
       setLocation(href);
     }

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ImpactStats from "@/components/ImpactStats";
@@ -9,6 +10,17 @@ import DonationSection from "@/components/DonationSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
+  useEffect(() => {
+    // Scroll to section if there's a hash in the URL
+    const hash = window.location.hash;
+    if (hash) {
+      setTimeout(() => {
+        const element = document.querySelector(hash);
+        element?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen">
       <Header />
