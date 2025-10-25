@@ -38,8 +38,8 @@ export default function BoardMemberCard({
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
     >
-      <Card className="overflow-hidden hover-elevate transition-all duration-300 h-full" data-testid={`card-board-${name.toLowerCase().replace(/\s+/g, '-')}`}>
-        <div className="aspect-square overflow-hidden bg-muted">
+      <Card className="overflow-visible hover-elevate transition-all duration-300 h-full" data-testid={`card-board-${name.toLowerCase().replace(/\s+/g, '-')}`}>
+        <div className="aspect-square overflow-hidden bg-muted rounded-full mx-auto my-6 max-w-[280px]">
           <img 
             src={image} 
             alt={name}
