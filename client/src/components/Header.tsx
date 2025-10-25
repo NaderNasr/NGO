@@ -24,6 +24,7 @@ export default function Header() {
   const navItems = [
     { label: "Mission", href: "#mission" },
     { label: "Our Approach", href: "#approach" },
+    { label: "Our Board", href: "https://alamineyouth.org/our-board/", external: true },
     { label: "Stories", href: "#stories" },
     { label: "Impact", href: "#impact" }
   ];
@@ -46,16 +47,31 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
-                  isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
-                }`}
-                data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {item.label}
-              </button>
+              item.external ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
+                    isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
+                  }`}
+                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  key={item.label}
+                  onClick={() => scrollToSection(item.href)}
+                  className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
+                    isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
+                  }`}
+                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </button>
+              )
             ))}
           </nav>
 
@@ -102,14 +118,27 @@ export default function Header() {
         <div className="md:hidden bg-background border-t" data-testid="mobile-menu">
           <nav className="flex flex-col px-6 py-4 space-y-4">
             {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="text-left font-medium text-foreground hover:text-primary transition-colors"
-                data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {item.label}
-              </button>
+              item.external ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-left font-medium text-foreground hover:text-primary transition-colors"
+                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  key={item.label}
+                  onClick={() => scrollToSection(item.href)}
+                  className="text-left font-medium text-foreground hover:text-primary transition-colors"
+                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.label}
+                </button>
+              )
             ))}
             <div className="flex gap-4 pt-4">
               <a 
