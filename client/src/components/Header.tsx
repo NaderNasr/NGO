@@ -47,12 +47,18 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl font-bold">
-              <span className="text-primary">Alamine</span>
-              <span className="text-foreground"> Youth</span>
-            </h1>
-          </div>
+          <button 
+            onClick={() => handleNavClick('/')}
+            className="flex items-center gap-2"
+            data-testid="button-logo"
+          >
+            <img 
+              src="https://alamineyouth.org/wp-content/uploads/2025/05/Alamine-Youth-scaled.png"
+              alt="Alamine Youth"
+              className="h-12 w-auto"
+              data-testid="img-logo"
+            />
+          </button>
 
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
