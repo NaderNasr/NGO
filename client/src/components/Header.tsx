@@ -88,7 +88,7 @@ export default function Header() {
             </a>
             <Button 
               size="default"
-              className="rounded-full"
+              className="rounded-full shimmer"
               data-testid="button-donate-header"
               onClick={() => handleNavClick('#donate')}
             >
@@ -139,7 +139,7 @@ export default function Header() {
             </div>
             <Button 
               size="default"
-              className="w-full rounded-full"
+              className="w-full rounded-full shimmer"
               onClick={() => handleNavClick('#donate')}
             >
               Donate
