@@ -42,17 +42,15 @@ export default function Header() {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md' : 'bg-transparent'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg shadow-md transition-all duration-300"
       data-testid="header-main"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-2">
             <h1 className="font-serif text-2xl font-bold">
-              <span className={isScrolled ? 'text-primary' : 'text-white'}>Alamine</span>
-              <span className={isScrolled ? 'text-foreground' : 'text-white'}> Youth</span>
+              <span className="text-primary">Alamine</span>
+              <span className="text-foreground"> Youth</span>
             </h1>
           </div>
 
@@ -61,9 +59,7 @@ export default function Header() {
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
-                className={`font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
-                  isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'
-                }`}
+                className="font-medium transition-colors hover-elevate px-3 py-2 rounded-md text-foreground hover:text-primary"
                 data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 {item.label}
@@ -76,7 +72,7 @@ export default function Header() {
               href="https://www.linkedin.com/company/alamineorganization/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className={`transition-colors ${isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'}`}
+              className="transition-colors text-foreground hover:text-primary"
               data-testid="link-linkedin"
             >
               <SiLinkedin className="h-5 w-5" />
@@ -85,7 +81,7 @@ export default function Header() {
               href="https://www.instagram.com/alamineyouth" 
               target="_blank" 
               rel="noopener noreferrer"
-              className={`transition-colors ${isScrolled ? 'text-foreground hover:text-primary' : 'text-white hover:text-primary'}`}
+              className="transition-colors text-foreground hover:text-primary"
               data-testid="link-instagram"
             >
               <SiInstagram className="h-5 w-5" />
@@ -101,7 +97,7 @@ export default function Header() {
           </div>
 
           <button
-            className={`md:hidden ${isScrolled ? 'text-foreground' : 'text-white'}`}
+            className="md:hidden text-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
