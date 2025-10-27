@@ -39,7 +39,6 @@ export default function Header() {
     { label: "Mission", href: "#mission" },
     { label: "Our Approach", href: "#approach" },
     { label: "Our Board", href: "/our-board" },
-    { label: "Stories", href: "#stories" },
     { label: "Impact", href: "#impact" },
   ];
 

@@ -5,7 +5,6 @@ import ImpactStats from "@/components/ImpactStats";
 import MissionSection from "@/components/MissionSection";
 import MoralCodeSection from "@/components/MoralCodeSection";
 import ApproachSection from "@/components/ApproachSection";
-import StoriesSection from "@/components/StoriesSection";
 import DonationSection from "@/components/DonationSection";
 import Footer from "@/components/Footer";
 
@@ -33,9 +32,6 @@ export default function Home() {
         <MoralCodeSection />
         <div id="approach">
           <ApproachSection />
-        </div>
-        <div id="stories">
-          <StoriesSection />
         </div>
         <div id="donate">
           <DonationSection />
