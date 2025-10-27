@@ -57,7 +57,7 @@ export default function Header() {
             <img
               src="https://alamineyouth.org/wp-content/uploads/2025/05/Alamine-Youth-scaled.png"
               alt="Alamine Youth"
-              className="h-12 w-auto"
+              className="h-10 w-auto object-contain"
               data-testid="img-logo"
             />
           </button>
