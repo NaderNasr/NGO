@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Heart, Building2, Sparkles, ArrowRight } from "lucide-react";
+import { Heart, Building2, Sparkles, ArrowRight, Users, TrendingUp } from "lucide-react";
 import { Link } from "wouter";
 
 export default function MissionPartners() {
@@ -23,13 +23,13 @@ export default function MissionPartners() {
       details: "In addition to financial sponsorship, your organization will provide mentorship and career guidance throughout the program. By partnering with Alamine, your company creates Shared Value, investing in the development of its own future leaders, building a strong talent pipeline, and delivering measurable impact for youth, while fostering employee engagement and reinforcing its commitment to purpose-driven leadership."
     },
     {
-      icon: Sparkles,
+      icon: Users,
       title: "Enabling Partner",
       description: "As an Enabling Partner, your company plays a critical role in helping Alamine grow. Through in-kind contributions such as expertise, technology, or operational services, you help us strengthen our core functions and expand our capacity to serve more youth each year.",
       details: "If you are interested in becoming an Enabling Partner, we would be happy to explore how your company's strengths can help advance Alamine's mission."
     },
     {
-      icon: Building2,
+      icon: TrendingUp,
       title: "CSR Program Sponsorship",
       description: "Your company can sponsor specific programs, events, or partnerships that align with your social responsibility goals. Through sponsorship, you can help advance key initiatives that create positive outcomes for youth.",
       details: "These opportunities offer a meaningful way to contribute to Alamine's mission while enhancing your company's social impact profile."
@@ -50,14 +50,11 @@ export default function MissionPartners() {
               transition={{ duration: 0.8 }}
               className="text-center"
             >
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-8">
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
                 <span className="text-primary">Be a Catalyst</span> in
               </h1>
               <p className="text-3xl md:text-4xl font-serif font-bold mb-8">
                 Creating Hope. Unleashing Potential.
-              </p>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Corporations have a unique opportunity to make a meaningful impact through strategic partnerships with Alamine. Below, discover some of the ways your company can engage with us to drive shared value and support our mission.
               </p>
             </motion.div>
           </div>
@@ -80,7 +77,7 @@ export default function MissionPartners() {
                     </div>
                     <CardTitle className="text-3xl font-serif">Angel Custodians</CardTitle>
                   </div>
-                  <CardDescription className="text-lg">
+                  <CardDescription className="text-lg leading-relaxed">
                     Experience the profound impact of your support by actively engaging with your beneficiary, receiving regular updates on their progress, and building personal connections through mentorship.
                   </CardDescription>
                 </CardHeader>
@@ -105,7 +102,7 @@ export default function MissionPartners() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-16"
+              className="text-center mb-12"
             >
               <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">
                 Corporations
@@ -121,7 +118,7 @@ export default function MissionPartners() {
               </Link>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8 mt-16">
               {partnershipTypes.map((type, index) => {
                 const ref = useRef(null);
                 const isInView = useInView(ref, { once: true, margin: "-50px" });
@@ -135,7 +132,7 @@ export default function MissionPartners() {
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                     transition={{ duration: 0.6, delay: index * 0.15 }}
                   >
-                    <Card className="h-full hover-elevate transition-all duration-300">
+                    <Card className="h-full hover-elevate transition-all duration-300" data-testid={`card-${type.title.toLowerCase().replace(/\s+/g, '-')}`}>
                       <CardHeader>
                         <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                           <Icon className="w-8 h-8 text-primary" />
