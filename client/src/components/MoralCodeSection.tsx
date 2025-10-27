@@ -23,12 +23,13 @@ function MoralCodeCard({ icon, title, description, index, bgColor }: MoralCodeCa
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
-      <Card className={`p-8 hover-elevate transition-all duration-300 h-full shimmer-on-hover ${bgColor}`} data-testid={`card-moral-${title.toLowerCase().replace(/\s+/g, '-')}`}>
+      <Card className={`p-8 hover-elevate transition-all duration-300 h-full shimmer-on-hover group ${bgColor}`} data-testid={`card-moral-${title.toLowerCase().replace(/\s+/g, '-')}`}>
         <div className="flex flex-col items-center text-center space-y-4">
           <motion.div 
             className="h-16 w-16 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center text-foreground"
             initial={{ scale: 0, rotate: -180 }}
             animate={isInView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
+            whileHover={{ scale: 1.15, rotate: 8 }}
             transition={{ duration: 0.6, delay: index * 0.1 + 0.2, type: "spring", stiffness: 200 }}
           >
             {icon}
