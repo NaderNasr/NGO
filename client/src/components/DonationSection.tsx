@@ -83,7 +83,7 @@ export default function DonationSection() {
             icon={<Globe className="h-10 w-10" />}
             description="Tax-deductible donations supporting global youth development"
             buttonText="Donate in USA"
-            onClick={() => console.log('Donate USA clicked')}
+            onClick={() => window.location.href = '/donate-usa'}
             index={0}
           />
           <DonationCard 
@@ -91,7 +91,7 @@ export default function DonationSection() {
             icon={<MapPin className="h-10 w-10" />}
             description="Direct support for regional programs and local impact"
             buttonText="Donate in Jordan"
-            onClick={() => console.log('Donate Jordan clicked')}
+            onClick={() => window.location.href = '/donate-jordan'}
             index={1}
           />
         </div>
