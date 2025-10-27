@@ -58,7 +58,7 @@ export default function Header() {
             <img
               src={logoImage}
               alt="Alamine Youth"
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
               data-testid="img-logo"
             />
           </button>
