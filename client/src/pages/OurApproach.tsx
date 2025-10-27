@@ -69,7 +69,7 @@ export default function OurApproach() {
       title: "Corporations",
       description: "Our corporate partners go beyond traditional CSR efforts. They sponsor programs and actively contribute to shaping pathways for job placements and future career success, offering hands-on guidance and a clear route to leadership readiness.",
       link: "/corporations",
-      linkText: "Explore How",
+      linkText: "Collaborate with Us",
       icon: Building2
     }
   ];
