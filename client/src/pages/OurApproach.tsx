@@ -61,14 +61,14 @@ export default function OurApproach() {
     {
       title: "Educational Institutions",
       description: "We partner with local universities renowned for their dedication to shaping influential leaders of tomorrow. These institutions graduate individuals who are highly sought after and at the forefront of innovation and positive change.",
-      link: "/contribute",
-      linkText: "Unleash Leaders",
+      link: "/mission-partners",
+      linkText: "Explore How",
       icon: GraduationCap
     },
     {
       title: "Corporations",
       description: "Our corporate partners go beyond traditional CSR efforts. They sponsor programs and actively contribute to shaping pathways for job placements and future career success, offering hands-on guidance and a clear route to leadership readiness.",
-      link: "/mission-partners",
+      link: "/corporations",
       linkText: "Explore How",
       icon: Building2
     }

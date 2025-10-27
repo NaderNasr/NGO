@@ -7,6 +7,8 @@ import Home from "@/pages/Home";
 import OurBoard from "@/pages/OurBoard";
 import OurApproach from "@/pages/OurApproach";
 import BecomeAnAngel from "@/pages/BecomeAnAngel";
+import MissionPartners from "@/pages/MissionPartners";
+import Corporations from "@/pages/Corporations";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +18,8 @@ function Router() {
       <Route path="/our-board" component={OurBoard} />
       <Route path="/our-approach" component={OurApproach} />
       <Route path="/become-an-angel" component={BecomeAnAngel} />
+      <Route path="/mission-partners" component={MissionPartners} />
+      <Route path="/corporations" component={Corporations} />
       <Route component={NotFound} />
     </Switch>
   );
