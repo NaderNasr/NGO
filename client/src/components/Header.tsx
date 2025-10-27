@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
 import { useLocation } from "wouter";
+import logoImage from "@assets/Rectangle 3_1761552525029.png";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,7 +56,7 @@ export default function Header() {
             data-testid="button-logo"
           >
             <img
-              src="https://alamineyouth.org/wp-content/uploads/2025/05/Alamine-Youth-scaled.png"
+              src={logoImage}
               alt="Alamine Youth"
               className="h-14 w-auto object-contain"
               data-testid="img-logo"
