@@ -384,27 +384,26 @@
     overflow: hidden;
   }
 
-  .shimmer-on-hover::after {
+  .shimmer-on-hover::before {
     content: '';
     position: absolute;
     top: 0;
-    left: -100%;
-    width: 100%;
+    left: -150%;
+    width: 50%;
     height: 100%;
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.15) 40%,
-      rgba(255, 255, 255, 0.3) 50%,
-      rgba(255, 255, 255, 0.15) 60%,
+      rgba(255, 255, 255, 0.2) 50%,
       transparent 100%
     );
-    transition: left 0.6s ease;
+    transform: skewX(-20deg);
+    transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
-    z-index: 10;
+    z-index: 1;
   }
 
-  .shimmer-on-hover:hover::after {
-    left: 100%;
+  .shimmer-on-hover:hover::before {
+    left: 150%;
   }
 }
