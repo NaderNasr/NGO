@@ -97,6 +97,15 @@ export default function Header() {
             </a>
             <Button
               size="default"
+              variant="outline"
+              className="rounded-full"
+              data-testid="button-contact-header"
+              onClick={() => handleNavClick("/contact-us")}
+            >
+              Contact Us
+            </Button>
+            <Button
+              size="default"
               className="rounded-full shimmer"
               data-testid="button-donate-header"
               onClick={() => handleNavClick("#donate")}
@@ -153,6 +162,14 @@ export default function Header() {
                 <SiInstagram className="h-5 w-5" />
               </a>
             </div>
+            <Button
+              size="default"
+              variant="outline"
+              className="w-full rounded-full"
+              onClick={() => handleNavClick("/contact-us")}
+            >
+              Contact Us
+            </Button>
             <Button
               size="default"
               className="w-full rounded-full shimmer"

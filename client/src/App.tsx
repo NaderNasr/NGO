@@ -9,6 +9,7 @@ import OurApproach from "@/pages/OurApproach";
 import BecomeAnAngel from "@/pages/BecomeAnAngel";
 import MissionPartners from "@/pages/MissionPartners";
 import Corporations from "@/pages/Corporations";
+import ContactUs from "@/pages/ContactUs";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/become-an-angel" component={BecomeAnAngel} />
       <Route path="/mission-partners" component={MissionPartners} />
       <Route path="/corporations" component={Corporations} />
+      <Route path="/contact-us" component={ContactUs} />
       <Route component={NotFound} />
     </Switch>
   );
