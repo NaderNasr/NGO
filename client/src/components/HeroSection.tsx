@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import heroImage from "@assets/generated_images/Empowered_youth_leadership_hero_image_55f70bb0.png";
+import alamineVideo from "@assets/Alamine-Youth_1761553137543.mp4";
 
 export default function HeroSection() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
@@ -97,15 +98,16 @@ export default function HeroSection() {
               Learn about Alamine Youth and our mission to empower crisis-impacted youth
             </DialogDescription>
           </DialogHeader>
-          <div className="aspect-video w-full">
-            <iframe
-              className="w-full h-full rounded-lg"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              title="Alamine Youth Story"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              data-testid="iframe-video"
-            />
+          <div className="aspect-video w-full bg-black rounded-lg overflow-hidden">
+            <video
+              className="w-full h-full"
+              controls
+              autoPlay
+              data-testid="video-player"
+            >
+              <source src={alamineVideo} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
         </DialogContent>
       </Dialog>
