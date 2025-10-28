@@ -1,5 +1,6 @@
 import { SiLinkedin, SiInstagram } from "react-icons/si";
 import { Mail } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Footer() {
   const scrollToSection = (id: string) => {
@@ -119,7 +120,16 @@ export default function Footer() {
         </div>
 
         <div className="border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Alamine Youth. All rights reserved.</p>
+          <div className="mb-4 flex gap-6 justify-center">
+            <Link href="/terms-of-use" className="text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-terms">
+              Terms of Use
+            </Link>
+            <span className="text-muted-foreground/40">|</span>
+            <Link href="/privacy-notice" className="text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-privacy">
+              Privacy Notice
+            </Link>
+          </div>
+          <p>&copy; {new Date().getFullYear()} Alamine Organization Inc., a 501(c)(3) tax-exempt organization.</p>
         </div>
       </div>
     </footer>

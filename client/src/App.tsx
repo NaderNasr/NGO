@@ -13,6 +13,9 @@ import ContactUs from "@/pages/ContactUs";
 import DonateUSA from "@/pages/DonateUSA";
 import DonateJordan from "@/pages/DonateJordan";
 import NotFound from "@/pages/not-found";
+import TermsOfUse from "@/pages/TermsOfUse";
+import PrivacyNotice  from "@/pages/PrivacyNotice";
+
 
 function Router() {
   return (
@@ -26,6 +29,8 @@ function Router() {
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/donate-usa" component={DonateUSA} />
       <Route path="/donate-jordan" component={DonateJordan} />
+      <Route path="/terms-of-use" component={TermsOfUse} />
+      <Route path="/privacy-notice" component={PrivacyNotice} />
       <Route component={NotFound} />
     </Switch>
   );

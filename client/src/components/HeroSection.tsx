@@ -20,6 +20,11 @@ export default function HeroSection() {
     nextSection?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToDonate = () => {
+    const donateSection = document.querySelector("#donate");
+    donateSection?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <motion.div
@@ -61,7 +66,7 @@ export default function HeroSection() {
             size="lg"
             className="text-lg px-8 py-6 rounded-full"
             data-testid="button-donate-hero"
-            onClick={() => console.log("Donate clicked")}
+            onClick={scrollToDonate}
           >
             Donate Now <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
