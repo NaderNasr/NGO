@@ -40,15 +40,13 @@ var vite_config_default = defineConfig({
     }
   },
   root: path.resolve(import.meta.dirname, "client"),
+  // ✅ tells Vite where index.html lives
+  base: "/NGO/",
+  // ✅ GitHub Pages subdirectory path (case-sensitive)
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(import.meta.dirname, "dist"),
+    // ✅ where build output goes
     emptyOutDir: true
-  },
-  server: {
-    fs: {
-      strict: true,
-      deny: ["**/.*"]
-    }
   }
 });
 
